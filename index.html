@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практика вождения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Практика вождения</h1>
+      <p>Расписание практических занятий · время по Москве</p>
+    </header>
+    <section id="reminders" class="panel" aria-labelledby="reminders-title" hidden>
+      <h2 id="reminders-title">Нужно подтвердить</h2>
+      <div id="reminder-list"></div>
+    </section>
+    <div class="layout">
+      <aside>
+        <section class="panel">
+          <h2 id="form-title">Занятие</h2>
+          <button class="primary" id="add" type="button">Добавить занятие</button>
+          <form id="lesson-form" aria-labelledby="form-title" hidden>
+            <label>Дата <input id="date" type="date" required></label>
+            <label>Время начала (МСК) <input id="time" type="time" required></label>
+            <label>Длительность (мин) <input id="duration" type="number" min="1" max="1440" step="1" required></label>
+            <div id="repeat-options">
+              <label>Повтор
+                <select id="frequency">
+                  <option value="weekly" selected>Каждую неделю</option>
+                  <option value="once">Одно занятие</option>
+                </select>
+              </label>
+              <label id="repeat-count-label">Количество занятий, включая первое
+                <input id="repeat-count" type="number" min="2" max="52" step="1" value="4" required>
+              </label>
+            </div>
+            <button class="primary" id="save" type="submit">Сохранить занятие</button>
+            <button id="close-form" type="button">Закрыть форму</button>
+          </form>
+          <p id="message" role="status"></p>
+          <p class="hint">Расписание хранится в этом профиле браузера. Используйте тот же путь к файлу. При переносе файла, смене браузера или профиля либо очистке данных записи могут стать недоступны.</p>
+        </section>
+      </aside>
+      <section aria-labelledby="schedule-title">
+        <div class="panel">
+          <div class="calendar-heading">
+            <h2 id="schedule-title" aria-live="polite"></h2>
+            <button id="today" type="button">Сегодня</button>
+          </div>
+          <div class="month-navigation">
+            <button id="previous-month" type="button">Предыдущий месяц</button>
+            <button id="next-month" type="button">Следующий месяц</button>
+          </div>
+          <div class="calendar-grid weekdays" aria-hidden="true">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div id="calendar" class="calendar-grid" role="group" aria-labelledby="schedule-title"></div>
+        </div>
+        <section class="day-schedule" aria-labelledby="selected-title">
+          <h2 id="selected-title"></h2>
+          <div id="schedule"></div>
+        </section>
+        <details class="panel day-schedule">
+          <summary>История завершившихся занятий</summary>
+          <div id="completed-lessons"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: #172a34;
+  background: #fff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header { border-bottom: 3px solid #216b61; padding: 0 0 1.1rem; margin-bottom: 1.65rem; }
+h1 { margin: 0; font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.045em; }
+h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+p { margin: .45rem 0; }
+header p, .hint { color: #425763; }
+.layout { display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); gap: 1.5rem; }
+.panel, .lesson, .empty { background: white; border: 1px solid #c7d4da; border-radius: .8rem; padding: 1rem; }
+.panel + .panel, .lesson + .lesson { margin-top: .75rem; }
+form, label { display: grid; gap: .4rem; }
+form { gap: .8rem; }
+input, select, button, .action { font: inherit; border: 1px solid #8096a0; border-radius: .45rem; padding: .45rem .65rem; }
+input, select { min-width: 0; width: 100%; color: inherit; background: white; }
+#repeat-options { display: grid; gap: .8rem; }
+button, .action { color: #174a45; background: white; cursor: pointer; font-weight: 600; text-decoration: none; }
+button:hover, .action:hover { background: #e6f2ef; }
+.primary { color: white; background: #14594e; border-color: #14594e; }
+.primary:hover { background: #0e4239; }
+a { color: #165b68; }
+:focus-visible { outline: 3px solid #1b7184; outline-offset: 3px; }
+summary { cursor: pointer; font-weight: 650; }
+ol, ul { padding-left: 1.3rem; }
+.lesson { border-left: 4px solid #216b61; }
+.lesson.cancelled { border-left-color: #778791; }
+.lesson-head, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.lesson-head { justify-content: space-between; }
+.lesson h3 { margin: 0; font-size: 1.15rem; }
+.state { font-size: .875rem; font-weight: 650; background: #e7edf4; border-radius: 1rem; padding: .2rem .6rem; }
+.confirmed .state { background: #dff0e9; }
+.actions, .lesson details { margin-top: .7rem; }
+#message:empty { display: none; }
+#message { margin-top: .75rem; }
+.calendar-heading, .month-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem; }
+.calendar-heading h2 { margin: 0; }
+.calendar-heading h2::first-letter { text-transform: uppercase; }
+.month-navigation { margin: .75rem 0; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.weekdays { color: #425763; font-size: .875rem; text-align: center; margin-bottom: .25rem; }
+.calendar-grid button { min-height: 2.75rem; padding: .1rem; position: relative; display: grid; place-content: center; line-height: 1.1; }
+.calendar-grid button[aria-current="date"] { border: 2px solid #14594e; }
+.calendar-grid button[aria-pressed="true"] { color: white; background: #14594e; }
+.day-count {
+  justify-self: center;
+  padding: .05rem .25rem;
+  border-radius: .3rem;
+  color: #b42318;
+  background: #fff0ee;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.day-schedule { margin-top: 1.25rem; }
+.lesson-duration { color: #425763; }
+@media (max-width: 44rem) { .layout { grid-template-columns: 1fr; } }
+
+#reminders { border-left: 4px solid #216b61; background: #f0f8f5; margin-bottom: 1.25rem; }
+.reminder + .reminder { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #c7d4da; }
+.reminder h3 { margin: 0; font-size: 1.05rem; }
